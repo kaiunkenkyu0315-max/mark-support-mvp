@@ -405,6 +405,13 @@ def _render_details_section(
 def _render_reset_section() -> str:
     return """
     <section class="reset">
+      <form method="post" action="/education/import" enctype="multipart/form-data">
+        <label>従業者・教育実績CSVを取り込む
+          <input type="file" name="file" accept=".csv" required>
+        </label>
+        <button type="submit">取り込む</button>
+        <p>形式: 1行目「氏名,役割,受講状態,理解度確認」。役割は経営者／個人情報保護管理者／Pマーク担当者／一般従業員、受講状態は受講済み／未受講、理解度確認は合格／不合格／空欄。取り込むと現在の従業者データは置き換わります。</p>
+      </form>
       <form method="get" action="/education/record">
         <button type="submit">教育実施記録を出力</button>
       </form>
