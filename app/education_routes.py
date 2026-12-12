@@ -7,11 +7,14 @@ app.education.evaluate_training に委譲し、ここでは業務判定を行わ
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from app import demo_state
 from app.education import evaluate_training
+from app.education_record import render_education_record
 from app.education_view import render_education_page
 
 router = APIRouter(prefix="/education", tags=["education"])
@@ -26,6 +29,13 @@ def _render_current_page() -> str:
 @router.get("", response_class=HTMLResponse)
 def education_page() -> str:
     return _render_current_page()
+
+
+@router.get("/record", response_class=HTMLResponse)
+def education_record() -> str:
+    state = demo_state.get_state()
+    result = evaluate_training(state.employees, state.control, state.plan, state.records)
+    return render_education_record(state, result, datetime.now())
 
 
 @router.post("/actions/complete-trainings")

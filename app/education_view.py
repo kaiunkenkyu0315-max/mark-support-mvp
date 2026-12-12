@@ -405,6 +405,9 @@ def _render_details_section(
 def _render_reset_section() -> str:
     return """
     <section class="reset">
+      <form method="get" action="/education/record">
+        <button type="submit">教育実施記録を出力</button>
+      </form>
       <form method="post" action="/education/reset">
         <button type="submit">デモを初期状態に戻す</button>
       </form>
